@@ -28,13 +28,13 @@ MT_URL = f"{BASE_URL}/kari-seejiq-tnpusu-ai-hmjil/"
 TTS_URL = f"{BASE_URL}/hnang-kari-ai-asi-sluhay/"
 
 # 預設的阿美，加上涵蓋 ṟ、ɨ é、ʉ、大寫 S 與 : 的語別
-END_TO_END_LANGUAGES = ["阿美_海岸", "泰雅_萬大", "魯凱_茂林", "卡那卡那富", "賽夏"]
+END_TO_END_LANGUAGES = ["海岸阿美語", "萬大泰雅語", "茂林魯凱語", "卡那卡那富語", "賽夏語"]
 SLOW_WARNING_SECONDS = 15
 SAMPLE_LANGUAGE_COUNT = 5
 
 REGRESSION_TEXTS = [
-    ("阿美_海岸", 'Sowal sa ko singsi, "Ano dafak micodad kita."'),
-    ("卑南_知本", 'marengay na sinsi, " temakesi ta nu ʼemanan.」'),
+    ("海岸阿美語", 'Sowal sa ko singsi, "Ano dafak micodad kita."'),
+    ("知本卑南語", 'marengay na sinsi, " temakesi ta nu ʼemanan.」'),
 ]
 UNSUPPORTED_LANGUAGE = "不存在的語別"
 SYNTHESIZE_API_NAME = "/synthesize"

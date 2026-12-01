@@ -123,7 +123,7 @@ G2P = G2POnly()
 
 
 def convertible(text, language):
-    # language 是語別名稱（如「阿美_海岸」），模型用的是語別代碼（如 ami-x-pswl）
+    # language 是語別名稱（如「海岸阿美語」），模型用的是語別代碼（如 ami-x-pswl）
     lang_code = LANGUAGE_CODES[FORMOSAN_LANGUAGES_MAP[language]]
     try:
         FormosanTTS.text_to_ipa(G2P, text, lang_code)

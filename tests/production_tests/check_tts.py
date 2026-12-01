@@ -14,7 +14,7 @@ from timing import check_threshold, warm_up
 SERVICE = "tts"
 APP_PATH = "hnang-kari-ai-asi-sluhay"
 API_NAME = "/synthesize"
-AMIS_LANGUAGE = "阿美_海岸"
+AMIS_LANGUAGE = "海岸阿美語"
 TEXT = "sosowalen ako itiya:ayho a ʼorip niyam."
 
 EXPECTED_SAMPLE_RATE = 24000

@@ -62,32 +62,32 @@ def test_default_group():
 def test_formosan_languages_map_names_and_order():
     # 由 LANGUAGE_GROUPS 產生；名稱要和 tts 的 g2p 語言別名稱一致（mt 呼叫 tts 時直接傳）
     assert list(FORMOSAN_LANGUAGES_MAP) == [
-        '阿美_南勢', '阿美_秀姑巒', '阿美_海岸', '阿美_馬蘭', '阿美_恆春',
-        '泰雅_賽考利克', '泰雅_澤敖利', '泰雅_四季', '泰雅_宜蘭澤敖利', '泰雅_汶水', '泰雅_萬大',
-        '排灣_東', '排灣_北', '排灣_中', '排灣_南',
-        '布農_卓群', '布農_卡群', '布農_丹群', '布農_巒群', '布農_郡群',
-        '卑南_南王', '卑南_知本', '卑南_西群', '卑南_建和',
-        '魯凱_東', '魯凱_霧臺', '魯凱_大武', '魯凱_多納', '魯凱_茂林', '魯凱_萬山',
-        '鄒',
-        '賽夏',
-        '雅美',
-        '邵',
-        '噶瑪蘭',
-        '太魯閣',
-        '撒奇萊雅',
-        '賽德克_都達', '賽德克_德固達雅', '賽德克_德鹿谷',
-        '拉阿魯哇',
-        '卡那卡那富',
+        '南勢阿美語', '秀姑巒阿美語', '海岸阿美語', '馬蘭阿美語', '恆春阿美語',
+        '賽考利克泰雅語', '澤敖利泰雅語', '四季泰雅語', '宜蘭澤敖利泰雅語', '汶水泰雅語', '萬大泰雅語',
+        '東排灣語', '北排灣語', '中排灣語', '南排灣語',
+        '卓群布農語', '卡群布農語', '丹群布農語', '巒群布農語', '郡群布農語',
+        '南王卑南語', '知本卑南語', '西群卑南語', '建和卑南語',
+        '東魯凱語', '霧臺魯凱語', '大武魯凱語', '多納魯凱語', '茂林魯凱語', '萬山魯凱語',
+        '鄒語',
+        '賽夏語',
+        '雅美語',
+        '邵語',
+        '噶瑪蘭語',
+        '太魯閣語',
+        '撒奇萊雅語',
+        '都達賽德克語', '德固達雅賽德克語', '德鹿谷賽德克語',
+        '拉阿魯哇語',
+        '卡那卡那富語',
     ]
 
 
 def test_formosan_languages_map_codes():
-    assert FORMOSAN_LANGUAGES_MAP['阿美_南勢'] == 'ami_Sout'
-    assert FORMOSAN_LANGUAGES_MAP['阿美_海岸'] == 'ami_Coas'
-    assert FORMOSAN_LANGUAGES_MAP['魯凱_霧臺'] == 'dru_Wuta'
-    assert FORMOSAN_LANGUAGES_MAP['賽德克_德鹿谷'] == 'trv_Delu'
-    assert FORMOSAN_LANGUAGES_MAP['鄒'] == 'tsu_Tsou'
-    assert FORMOSAN_LANGUAGES_MAP['太魯閣'] == 'trv_Truk'
+    assert FORMOSAN_LANGUAGES_MAP['南勢阿美語'] == 'ami_Sout'
+    assert FORMOSAN_LANGUAGES_MAP['海岸阿美語'] == 'ami_Coas'
+    assert FORMOSAN_LANGUAGES_MAP['霧臺魯凱語'] == 'dru_Wuta'
+    assert FORMOSAN_LANGUAGES_MAP['德鹿谷賽德克語'] == 'trv_Delu'
+    assert FORMOSAN_LANGUAGES_MAP['鄒語'] == 'tsu_Tsou'
+    assert FORMOSAN_LANGUAGES_MAP['太魯閣語'] == 'trv_Truk'
 
 
 def test_formosan_language_names_match_language_groups():

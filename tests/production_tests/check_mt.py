@@ -14,7 +14,7 @@ from languages import FORMOSAN_LANGUAGES_MAP  # noqa: E402
 
 SERVICE = "mt"
 APP_PATH = "kari-seejiq-tnpusu-ai-hmjil"
-AMIS_LANGUAGE = "阿美_海岸"
+AMIS_LANGUAGE = "海岸阿美語"
 CHINESE_CODE = "zho_Hant"
 # 取自 tests/data 那段影片的辨識結果
 FORMOSAN_TEXT = "sosowalen ako itiya:ayho a ʼorip niyam"
