@@ -121,6 +121,14 @@ def tsoo_khokpih_button(textbox, label, elem_id):
     return button
 
 
+AI_TSU_I_BUN = 'AI 產出結果可能於拼寫、斷句處有不盡理想之處，試用時請務必謹慎檢視結果。'
+
+
+def tsoo_ai_tsu_i():
+    # 囥佇 AI 產出結果（辨識、合成、翻譯）下跤ê小字提醒
+    return gr.Markdown(AI_TSU_I_BUN, elem_classes=["sa-ai-tsu-i"])
+
+
 @contextmanager
 def render_demo(demo_md_filename="", js=None, css_paths=[]):
     gr.set_static_paths(

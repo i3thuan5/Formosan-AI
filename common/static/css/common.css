@@ -194,3 +194,8 @@ input[type='radio']:focus {
   width: auto;
   min-width: 0;
 }
+.gradio-container .sa-ai-tsu-i,
+.gradio-container .sa-ai-tsu-i p {
+  font-size: var(--text-xxs);
+  color: var(--body-text-color-subdued);
+}
