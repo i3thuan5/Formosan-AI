@@ -43,8 +43,8 @@ DEFAULT_ROUNDS = 5
 # 兩個端點用同一位配音員，前處理時間相近，才會幾乎同時進到 sample()。
 # 兩句長度要不同：合成長度相同時，用到對方的快取也不會出錯。
 ENDPOINTS = [
-    ("/synthesize", "阿美_海岸", "sosowalen ako itiya:ayho a ʼorip niyam."),
-    ("/default_speaker_tts", "阿美_海岸_男聲", "Itiya:ay ho a ʼorip niyam."),
+    ("/synthesize", "海岸阿美語", "sosowalen ako itiya:ayho a ʼorip niyam."),
+    ("/default_speaker_tts", "海岸阿美語_男聲", "Itiya:ay ho a ʼorip niyam."),
 ]
 
 

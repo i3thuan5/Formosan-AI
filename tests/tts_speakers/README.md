@@ -12,10 +12,10 @@ TTS 每次取樣不同（下面的實驗是 F5-TTS 時期的紀錄）。參考�
 
 | 配音員 | 句子 | 同一句合成 10 次：女／男 |
 | --- | --- | --- |
-| 雅美_女聲 | 長例句 ×2 | 10/0、10/0 |
-| 雅美_女聲 | 短句 `o ya am si ina.` | **0/10** |
-| 魯凱_萬山_女聲 | 長例句 ×2 | 10/0、7/2 |
-| 魯凱_萬山_女聲 | 短句 `cevanana nao pavalrisina molraeli.` | **0/10** |
+| 雅美語_女聲 | 長例句 ×2 | 10/0、10/0 |
+| 雅美語_女聲 | 短句 `o ya am si ina.` | **0/10** |
+| 萬山魯凱語_女聲 | 長例句 ×2 | 10/0、7/2 |
+| 萬山魯凱語_女聲 | 短句 `cevanana nao pavalrisina molraeli.` | **0/10** |
 
 所以預設每位配音員合成 **10 句：6 句短句、4 句長句**。
 
@@ -44,10 +44,10 @@ BASE_URL=https://tshi5v100.ithuankhoki.tw tox -e tts_speakers -- --audio-dir /tm
 BASE_URL=... tox -e tts_speakers -- --refs-rev <commit> --audio-dir /tmp/tts-speakers
 
 # 只查幾位
-BASE_URL=... tox -e tts_speakers -- --speakers 雅美_女聲,魯凱_萬山_女聲 --samples 5
+BASE_URL=... tox -e tts_speakers -- --speakers 雅美語_女聲,萬山魯凱語_女聲 --samples 5
 
 # 本機直接跑 tts/app.py（沒有反向代理的路徑）
-TTS_URL=http://127.0.0.1:7860/ tox -e tts_speakers -- --speakers 雅美_女聲
+TTS_URL=http://127.0.0.1:7860/ tox -e tts_speakers -- --speakers 雅美語_女聲
 ```
 
 | 參數 | 用途 |
@@ -83,7 +83,7 @@ F0 用 librosa 的 pYIN 估（[pitch.py](pitch.py)），取有聲音框的中位
 試聽確認名稱沒錯（音調偏高的男聲、偏低的女聲）時，在 `refs.yaml` 該配音員加 `gender_confirmed`，之後就不再警告：
 
 ```yaml
-泰雅_汶水_男聲:
+汶水泰雅語_男聲:
   text: ...
   wav: ...
   gender_confirmed:
@@ -96,7 +96,7 @@ F0 用 librosa 的 pYIN 估（[pitch.py](pitch.py)），取有聲音框的中位
 之後檢查直接判失敗、不再合成（省 GPU 時間）；換了參考音檔後把它拿掉（`/hnang` 的 `apply_ref.py` 會整段換掉）：
 
 ```yaml
-布農_卓群_女聲:
+卓群布農語_女聲:
   text: ...
   wav: ...
   gender_unstable:
@@ -111,7 +111,7 @@ F0 用 librosa 的 pYIN 估（[pitch.py](pitch.py)），取有聲音框的中位
 之後檢查時，自動判斷失敗的句子改列**警告**（F0 可能誤判，例如沙啞的男聲），不擋上線，但仍請人試聽：
 
 ```yaml
-阿美_南勢_女聲:
+南勢阿美語_女聲:
   text: ...
   wav: ...
   gender_checked:
