@@ -9,7 +9,7 @@ from omegaconf import OmegaConf
 
 from formosan_tts import FormosanTTS
 from languages import ETHNICITIES, FORMOSAN_LANGUAGES_MAP, LANGUAGE_CODES
-from utils import render_demo
+from utils import render_demo, tsoo_ai_tsu_i
 
 try:
     import spaces
@@ -180,6 +180,7 @@ with render_demo(
                 default_speaker_audio_output = gr.Audio(
                     label="合成結果", buttons=["download"]
                 )
+                tsoo_ai_tsu_i()
 
     with gr.Tab("自己當配音員"):
         with gr.Row():
@@ -230,6 +231,7 @@ with render_demo(
                 custom_speaker_audio_output = gr.Audio(
                     label="合成結果", buttons=["download"]
                 )
+                tsoo_ai_tsu_i()
 
     default_speaker_ethnicity.change(
         lambda ethnicity: gr.Radio(

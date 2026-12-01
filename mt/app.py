@@ -10,7 +10,7 @@ from languages import ETHNICITIES, FORMOSAN_LANGUAGES_MAP, LANGUAGE_CODES
 from nllb import load_tokenizer, map_sentence_starts
 from orthography import normalize
 from tts_client import TTS_TIMEOUT_SECONDS, TtsClient
-from utils import render_demo, tsoo_khokpih_button
+from utils import render_demo, tsoo_ai_tsu_i, tsoo_khokpih_button
 
 
 CODE_TO_LANGUAGE = {v: k for k, v in FORMOSAN_LANGUAGES_MAP.items()}
@@ -254,6 +254,7 @@ with render_demo(
         with gr.Column(elem_classes=["sa-copy-wrap"]):
             to_zh_output = gr.Textbox(label="翻譯結果", lines=6)
             tsoo_khokpih_button(to_zh_output, "複製譯文", "to-zh-output-kopi")
+        tsoo_ai_tsu_i()
         to_zh_survey = build_feedback_survey()
 
         to_zh_ethnicity.change(
@@ -309,11 +310,13 @@ with render_demo(
             to_formosan_output = gr.Textbox(label="翻譯結果", lines=6)
             tsoo_khokpih_button(
                 to_formosan_output, "複製譯文", "to-formosan-output-kopi")
+        tsoo_ai_tsu_i()
         to_formosan_survey = build_feedback_survey()
         to_formosan_tts_btn = gr.Button("合成語音")
         to_formosan_audio = gr.Audio(
             label="合成結果", buttons=["download"]
         )
+        tsoo_ai_tsu_i()
 
         to_formosan_ethnicity.change(
             lambda ethnicity: gr.Radio(

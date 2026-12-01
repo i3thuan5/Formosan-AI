@@ -11,7 +11,7 @@ from languages import DEFAULT_GROUP, LANGUAGE_GROUPS
 from orthography import normalize
 from subtitles import render_srt
 from translation import Translator
-from utils import render_demo
+from utils import render_demo, tsoo_ai_tsu_i
 from whisper import load_audio, load_model
 
 SAMPLING_RATE = 16000
@@ -77,6 +77,7 @@ with render_demo(
             transcribe_button_video = gr.Button("開始辨識", variant="primary")
         with gr.Column():
             srt_output = gr.Textbox(label="辨識結果", lines=12)
+            tsoo_ai_tsu_i()
             download_srt_button = gr.DownloadButton(
                 label="下載 SRT 字幕檔",
                 value=export_srt,
