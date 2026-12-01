@@ -32,8 +32,10 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(REPO_ROOT / "tests" / "production_tests"))
+sys.path.insert(0, str(REPO_ROOT / "common"))
 from pitch import gender_of, median_f0  # noqa: E402
 from reporting import check, connect, report_result  # noqa: E402
+from languages import LANGUAGE_GROUPS  # noqa: E402
 
 BASE_URL = os.environ.get("BASE_URL", "https://ai-labs.ilrdf.org.tw").rstrip("/")
 # 本機直接跑 tts/app.py 時沒有反向代理的路徑，用 TTS_URL=http://127.0.0.1:7860/ 指定
@@ -46,6 +48,12 @@ SPEAKER_RADIO_LABEL = "步驟二：選擇配音員"
 REFS_PATH = "tts/configs/refs.yaml"
 EXAMPLES_PATH = "tts/configs/examples.yaml"
 SENTENCES_PATH = Path(__file__).resolve().parent / "sentences.yaml"
+
+# 語言別名稱（如「海岸阿美語」）→ 族語別（如「阿美語」），切換 tts 的族語別時用
+GROUP_OF_LANGUAGE = {}
+for _group, _languages in LANGUAGE_GROUPS:
+    for _name, _language_code in _languages:
+        GROUP_OF_LANGUAGE[_name] = _group
 DEFAULT_SAMPLES = 10
 
 # 每 5 句裡有幾句用短句
@@ -222,7 +230,7 @@ def run(client, speakers, refs, examples, sentences, ref_wav, samples, failures,
             continue
 
         # 每位配音員前都切換一次族別，同一個 session 的 Radio choices 才會包含他
-        ethnicity = speaker.split("_")[0]
+        ethnicity = GROUP_OF_LANGUAGE[language_of(speaker)]
 
         def switch():
             client.predict(ethnicity, api_name=found["endpoint"])

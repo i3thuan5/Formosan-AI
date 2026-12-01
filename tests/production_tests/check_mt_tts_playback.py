@@ -21,7 +21,7 @@ from reporting import check, connect, report_result
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(REPO_ROOT / "common"))
-from languages import FORMOSAN_LANGUAGES_MAP  # noqa: E402
+from languages import LANGUAGE_GROUPS, TRANSLATION_LANGUAGE_CODES  # noqa: E402
 
 BASE_URL = os.environ.get("BASE_URL", "https://ai-labs.ilrdf.org.tw").rstrip("/")
 MT_URL = f"{BASE_URL}/kari-seejiq-tnpusu-ai-hmjil/"
@@ -38,6 +38,12 @@ REGRESSION_TEXTS = [
 ]
 UNSUPPORTED_LANGUAGE = "不存在的語別"
 SYNTHESIZE_API_NAME = "/synthesize"
+
+# 語言別名稱（如「海岸阿美語」）→ (族語別, 翻譯模型的語言代碼)，順序同 LANGUAGE_GROUPS
+LANGUAGES = {}
+for _group, _languages in LANGUAGE_GROUPS:
+    for _name, _language_code in _languages:
+        LANGUAGES[_name] = (_group, TRANSLATION_LANGUAGE_CODES[_language_code])
 
 
 def load_refs():
@@ -99,7 +105,7 @@ def check_end_to_end(mt, refs, language, code):
     def run():
         text = sample_text(refs, language)
         # mt 的語別是 Radio，要先在同一個 session 切換族別，choices 才會包含該語別
-        mt.predict(language.split("_")[0], api_name="/to_formosan_languages")
+        mt.predict(LANGUAGES[language][0], api_name="/to_formosan_languages")
         start = time.time()
         assert_audio(mt.predict(text, code, api_name=SYNTHESIZE_API_NAME))
         elapsed = time.time() - start
@@ -113,7 +119,7 @@ def parse_args():
     parser.add_argument(
         "--all-languages",
         action="store_true",
-        help=f"第 2 項合成全部 {len(FORMOSAN_LANGUAGES_MAP)} 個語別（預設隨機抽 {SAMPLE_LANGUAGE_COUNT} 個）",
+        help=f"第 2 項合成全部 {len(LANGUAGES)} 個語別（預設隨機抽 {SAMPLE_LANGUAGE_COUNT} 個）",
     )
     return parser.parse_args()
 
@@ -125,9 +131,9 @@ def main():
     failures = []
 
     if args.all_languages:
-        languages = list(FORMOSAN_LANGUAGES_MAP)
+        languages = list(LANGUAGES)
     else:
-        languages = random.SystemRandom().sample(list(FORMOSAN_LANGUAGES_MAP), SAMPLE_LANGUAGE_COUNT)
+        languages = random.SystemRandom().sample(list(LANGUAGES), SAMPLE_LANGUAGE_COUNT)
 
     with tempfile.TemporaryDirectory(prefix="production-tests-") as download_dir:
         try:
@@ -170,7 +176,7 @@ def run_tts_checks(tts, refs, languages, all_languages, failures):
 def run_end_to_end_checks(mt, refs, failures):
     print("\n[4] mt → tts 端到端")
     for language in END_TO_END_LANGUAGES:
-        check(f"mt → tts {language}", check_end_to_end(mt, refs, language, FORMOSAN_LANGUAGES_MAP[language]),
+        check(f"mt → tts {language}", check_end_to_end(mt, refs, language, LANGUAGES[language][1]),
               failures, service="mt")
 
 

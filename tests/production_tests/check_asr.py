@@ -40,14 +40,14 @@ TIMESTAMP = re.compile(r"^\d{2}:\d{2}:\d{2},\d{3} --> \d{2}:\d{2}:\d{2},\d{3}$")
 
 def all_languages():
     codes = []
-    for languages in LANGUAGE_GROUPS.values():
+    for _group, languages in LANGUAGE_GROUPS:
         for _, code in languages:
             codes.append(code)
     return codes
 
 
 def group_of(code):
-    for group, languages in LANGUAGE_GROUPS.items():
+    for group, languages in LANGUAGE_GROUPS:
         for _, candidate in languages:
             if candidate == code:
                 return group
