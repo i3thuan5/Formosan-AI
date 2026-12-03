@@ -63,6 +63,12 @@ def tsoo_khing_head(header, footer):
     )
 
 
+def tsoo_api_view_head():
+    # Gradio 6 直接開 ?view=api 袂顯示 API 文件，愛靠這个 script 補
+    api_view_js = (COMMON_STATIC_ROOT / 'js' / 'api_view.js').read_text(encoding='utf-8')
+    return f'<script>{api_view_js}</script>'
+
+
 def tsha_ga_pv():
     # 對成果網站提瀏覽人次，提無就回傳 None
     try:
@@ -132,7 +138,7 @@ def render_demo(demo_md_filename="", js=None, css_paths=[]):
     common_css_paths = [COMMON_STATIC_ROOT / 'css' / 'common.css', ]
     footer = thak_khing('footer.html')
     header = thak_khing('header.html')
-    head = tsoo_khing_head(header, footer)
+    head = tsoo_khing_head(header, footer) + tsoo_api_view_head()
     if GA_MEASUREMENT_ID:
         head = tsoo_ga_head(GA_MEASUREMENT_ID) + head
 
