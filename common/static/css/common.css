@@ -196,6 +196,6 @@ input[type='radio']:focus {
 }
 .gradio-container .sa-ai-tsu-i,
 .gradio-container .sa-ai-tsu-i p {
-  font-size: var(--text-xxs);
+  font-size: var(--text-xs);
   color: var(--body-text-color-subdued);
 }
