@@ -1,6 +1,5 @@
 import json
 import os
-import re
 from pathlib import Path
 from contextlib import contextmanager
 
@@ -32,18 +31,6 @@ def tsoo_ga_head(ga_id):
         "gtag('config', '{gid}');"
         '</script>'
     ).format(gid=ga_id)
-
-
-def thak_khing(filename):
-    # 「/」開頭ê網址改做連去成果網站
-    html = (KHING_DIR / filename).read_text(encoding='utf-8')
-    if SAPOLITA_WEBSITE_HOST:
-        html = re.sub(
-            r'\b(href|src)="/(?!/)',
-            rf'\1="https://{SAPOLITA_WEBSITE_HOST}/',
-            html,
-        )
-    return html
 
 
 def tsoo_khing_head(header, footer):
@@ -130,8 +117,8 @@ def render_demo(demo_md_filename="", js=None, css_paths=[]):
     )
 
     common_css_paths = [COMMON_STATIC_ROOT / 'css' / 'common.css', ]
-    footer = thak_khing('footer.html')
-    header = thak_khing('header.html')
+    footer = (KHING_DIR / 'footer.html').read_text(encoding='utf-8')
+    header = (KHING_DIR / 'header.html').read_text(encoding='utf-8')
     head = tsoo_khing_head(header, footer)
     if GA_MEASUREMENT_ID:
         head = tsoo_ga_head(GA_MEASUREMENT_ID) + head
