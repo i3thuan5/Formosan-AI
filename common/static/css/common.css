@@ -157,6 +157,22 @@ input[type='radio']:focus {
 .audio-container [data-testid="source-select"] button[aria-label="Record audio"]::after {
   content: "開始錄音";
 }
+.audio-container .controls .mic-select {
+  max-width: 100%;
+  padding: 0 var(--spacing-lg);
+}
+.audio-container .controls .stop-button,
+.audio-container .controls .stop-button-paused,
+.audio-container .controls .pause-button,
+.audio-container .controls .resume-button {
+  width: auto;
+  min-width: var(--size-20);
+  white-space: nowrap;
+}
+.audio-container .controls .stop-button,
+.audio-container .controls .stop-button-paused {
+  padding-right: var(--spacing-xl);
+}
 
 /* 族語別等選項：每個選項一樣闊 */
 .gradio-container .sa-radio-equal .wrap:has(> label) {
