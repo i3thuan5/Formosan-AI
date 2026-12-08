@@ -1,5 +1,5 @@
 // tts／族語語音合成系統（F5-TTS）延遲測試
-// 線上 API：https://ai-labs.ilrdf.org.tw/hnang-kari-ai-asi-sluhay/?view=api
+// 線上網址：https://ai-labs.ilrdf.org.tw/hnang-kari-ai-asi-sluhay/（API 文件：點頁尾「Use via API」）
 // 測試資料：2 句阿美秀姑巒，輪流合成，配音員固定用「阿美_秀姑巒_女聲1」。
 
 import exec from "k6/execution";

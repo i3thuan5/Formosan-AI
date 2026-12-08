@@ -1,5 +1,5 @@
 // mt／族語基礎翻譯系統（NLLB-600M）延遲測試
-// 線上 API：https://ai-labs.ilrdf.org.tw/kari-seejiq-tnpusu-ai-hmjil/?view=api
+// 線上網址：https://ai-labs.ilrdf.org.tw/kari-seejiq-tnpusu-ai-hmjil/（API 文件：點頁尾「Use via API」）
 // 測試資料：4 句輪流——2 句阿美秀姑巒翻華語、2 句華語翻阿美秀姑巒。
 //   /translate   ＝ 族語 ⮕ 華語（src=ami_Xiug, tgt=zho_Hant）
 //   /translate_1 ＝ 華語 ⮕ 族語（src=zho_Hant, tgt=ami_Xiug）

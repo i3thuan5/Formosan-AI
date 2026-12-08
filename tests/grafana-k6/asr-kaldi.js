@@ -1,7 +1,7 @@
 /*global open*/
 
 // asr-kaldi／族語語音辨識系統（Kaldi／Vosk）延遲測試
-// 線上 API：https://ai-labs.ilrdf.org.tw/sapolita-kaldi/?view=api
+// 線上網址：https://ai-labs.ilrdf.org.tw/sapolita-kaldi/（API 文件：點頁尾「Use via API」）
 // 測試資料：../data/海岸阿美語-曾玉蘭-個人生命史-短.mp3
 //   （由同名 mp4 用 ffmpeg 轉成 16kHz 單聲道 mp3，10.12 秒；此 API 的輸入是音檔，不吃影片）
 
