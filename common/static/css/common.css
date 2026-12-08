@@ -51,9 +51,6 @@ a.sa-link:focus-visible,
 .m-1 {
   margin: .25rem !important;
 }
-footer[class^="svelte"]{
-  display: none !important;
-}
 .sa-legend {
   float: left;
   width: 100%;
