@@ -81,12 +81,6 @@ def language_of(speaker):
     return re.sub(r"_[男女]聲[12]?", "", speaker)
 
 
-def ethnicity_of(speaker):
-    language = language_of(speaker)
-    # --refs-rev 指到改名前的 commit 時，配音員是「阿美_海岸_男聲」，族別是「阿美」
-    return GROUP_OF_LANGUAGE.get(language, language.split("_")[0])
-
-
 def expected_gender(speaker):
     if "女聲" in speaker:
         return "女"
@@ -236,7 +230,7 @@ def run(client, speakers, refs, examples, sentences, ref_wav, samples, failures,
             continue
 
         # 每位配音員前都切換一次族別，同一個 session 的 Radio choices 才會包含他
-        ethnicity = ethnicity_of(speaker)
+        ethnicity = GROUP_OF_LANGUAGE[language_of(speaker)]
 
         def switch():
             client.predict(ethnicity, api_name=found["endpoint"])
