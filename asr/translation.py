@@ -3,7 +3,7 @@
 import torch
 from transformers import AutoModelForSeq2SeqLM
 
-from languages import TRANSLATION_LANGUAGE_CODES
+from languages import LANGUAGE_CODES_NEW2OLD
 from nllb import load_tokenizer, map_sentence_starts
 
 TRANSLATION_MODEL_ID = "ILRDF/nllb-600m-formosan-all-finetune-v3"
@@ -31,7 +31,7 @@ class Translator:
     def translate_segments(self, segments, whisper_language):
         """Translate ASR segments to Traditional Chinese with the NLLB fine-tune."""
         try:
-            source_language = TRANSLATION_LANGUAGE_CODES[whisper_language]
+            source_language = LANGUAGE_CODES_NEW2OLD[whisper_language]
         except KeyError as error:
             raise ValueError(
                 f"No NLLB language token mapping for Whisper language: {whisper_language}"

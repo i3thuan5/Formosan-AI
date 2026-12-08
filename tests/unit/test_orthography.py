@@ -1,7 +1,7 @@
 import csv
 from pathlib import Path
 
-from languages import TRANSLATION_LANGUAGE_CODES
+from languages import LANGUAGE_CODES_NEW2OLD
 from orthography import (
     LANGUAGE_RULES,
     b2f,
@@ -423,4 +423,4 @@ def test_all_languages_normalize_twice_same_as_once():
 
 def test_language_rules_keys_match_language_codes_in_csv_order():
     assert len(LANGUAGE_RULES) == 42
-    assert list(LANGUAGE_RULES) == list(TRANSLATION_LANGUAGE_CODES)
+    assert list(LANGUAGE_RULES) == list(LANGUAGE_CODES_NEW2OLD)

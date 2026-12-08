@@ -1,20 +1,20 @@
 from languages import (
     DEFAULT_GROUP,
-    LANGUAGE_CODES,
+    LANGUAGE_CODES_NEW2OLD,
+    LANGUAGE_CODES_OLD2NEW,
     LANGUAGE_GROUPS,
     LANGUAGE_NAMES,
     LANGUAGES_BY_GROUP,
-    TRANSLATION_LANGUAGE_CODES,
 )
 
 
 def test_language_codes_cover_every_translation_code():
-    assert set(LANGUAGE_CODES.values()) == set(TRANSLATION_LANGUAGE_CODES)
-    assert len(LANGUAGE_CODES) == 42
+    assert set(LANGUAGE_CODES_OLD2NEW.values()) == set(LANGUAGE_CODES_NEW2OLD)
+    assert len(LANGUAGE_CODES_OLD2NEW) == 42
 
 
 def test_south_amis():
-    assert LANGUAGE_CODES['ami_Sout'] == 'ami-x-iams'
+    assert LANGUAGE_CODES_OLD2NEW['ami_Sout'] == 'ami-x-iams'
 
 
 def test_default_group():
@@ -26,7 +26,7 @@ def test_language_groups_follow_translation_language_codes_order():
     for _group, languages in LANGUAGE_GROUPS:
         for _name, code in languages:
             codes.append(code)
-    assert codes == list(TRANSLATION_LANGUAGE_CODES)
+    assert codes == list(LANGUAGE_CODES_NEW2OLD)
 
 
 def test_language_groups_cover_every_code_once():

@@ -10,7 +10,7 @@ from timing import check_threshold, warm_up
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "common"))
-from languages import LANGUAGE_GROUPS, TRANSLATION_LANGUAGE_CODES  # noqa: E402
+from languages import LANGUAGE_GROUPS, LANGUAGE_CODES_NEW2OLD  # noqa: E402
 
 SERVICE = "mt"
 APP_PATH = "kari-seejiq-tnpusu-ai-hmjil"
@@ -25,7 +25,7 @@ TO_ZH_LANGUAGES_API_NAME = "/to_zh_languages"
 LANGUAGES = {}
 for _group, _languages in LANGUAGE_GROUPS:
     for _name, _language_code in _languages:
-        LANGUAGES[_name] = (_group, TRANSLATION_LANGUAGE_CODES[_language_code])
+        LANGUAGES[_name] = (_group, LANGUAGE_CODES_NEW2OLD[_language_code])
 
 
 def all_languages():

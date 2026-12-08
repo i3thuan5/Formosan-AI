@@ -21,7 +21,7 @@ from reporting import check, connect, report_result
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(REPO_ROOT / "common"))
-from languages import LANGUAGE_GROUPS, TRANSLATION_LANGUAGE_CODES  # noqa: E402
+from languages import LANGUAGE_GROUPS, LANGUAGE_CODES_NEW2OLD  # noqa: E402
 
 BASE_URL = os.environ.get("BASE_URL", "https://ai-labs.ilrdf.org.tw").rstrip("/")
 MT_URL = f"{BASE_URL}/kari-seejiq-tnpusu-ai-hmjil/"
@@ -43,7 +43,7 @@ SYNTHESIZE_API_NAME = "/synthesize"
 LANGUAGES = {}
 for _group, _languages in LANGUAGE_GROUPS:
     for _name, _language_code in _languages:
-        LANGUAGES[_name] = (_group, TRANSLATION_LANGUAGE_CODES[_language_code])
+        LANGUAGES[_name] = (_group, LANGUAGE_CODES_NEW2OLD[_language_code])
 
 
 def load_refs():

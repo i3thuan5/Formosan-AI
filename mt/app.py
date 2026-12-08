@@ -8,10 +8,10 @@ from transformers import AutoModelForSeq2SeqLM
 from feedback import FEEDBACK_MAX_LENGTH, save_feedback
 from languages import (
     DEFAULT_GROUP,
-    LANGUAGE_CODES,
+    LANGUAGE_CODES_NEW2OLD,
+    LANGUAGE_CODES_OLD2NEW,
     LANGUAGE_NAMES,
     LANGUAGES_BY_GROUP,
-    TRANSLATION_LANGUAGE_CODES,
 )
 from nllb import load_tokenizer, map_sentence_starts
 from orthography import normalize
@@ -22,7 +22,7 @@ from utils import render_demo, tsoo_ai_tsu_i, tsoo_khokpih_button
 # 翻譯模型的語言代碼（如 ami_Coas）→ 語言別名稱（如 海岸阿美語），
 # 傳給 tts 的 /synthesize，也記在回饋問卷
 CODE_TO_LANGUAGE = {}
-for _nllb_code, _language_code in LANGUAGE_CODES.items():
+for _nllb_code, _language_code in LANGUAGE_CODES_OLD2NEW.items():
     CODE_TO_LANGUAGE[_nllb_code] = LANGUAGE_NAMES[_language_code]
 
 MODEL_NAME = "ILRDF/nllb-600m-formosan-all-finetune-v3"
@@ -36,12 +36,12 @@ def get_languages_by(ethnicity: str):
     # [(語言別名稱, 翻譯模型的語言代碼)]，順序同 LANGUAGE_GROUPS，第一個是預設
     languages = []
     for name, language_code in LANGUAGES_BY_GROUP[ethnicity]:
-        languages.append((name, TRANSLATION_LANGUAGE_CODES[language_code]))
+        languages.append((name, LANGUAGE_CODES_NEW2OLD[language_code]))
     return languages
 
 
 def translate(text: str, src_lang: str, tgt_lang: str):
-    text = normalize(text, LANGUAGE_CODES.get(src_lang))
+    text = normalize(text, LANGUAGE_CODES_OLD2NEW.get(src_lang))
     text = map_sentence_starts(text, src_lang, str.lower)
     tokenizer.src_lang = src_lang
 
@@ -57,7 +57,7 @@ def translate(text: str, src_lang: str, tgt_lang: str):
     translated = tokenizer.decode(translated[0], skip_special_tokens=True)
     translated = map_sentence_starts(translated, tgt_lang, str.upper)
 
-    return normalize(translated, LANGUAGE_CODES.get(tgt_lang))
+    return normalize(translated, LANGUAGE_CODES_OLD2NEW.get(tgt_lang))
 
 
 tts_client = TtsClient()

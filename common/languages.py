@@ -70,7 +70,7 @@ for _group, _languages in LANGUAGE_GROUPS:
 DEFAULT_GROUP = LANGUAGE_GROUPS[0][0]
 
 
-TRANSLATION_LANGUAGE_CODES = {
+LANGUAGE_CODES_NEW2OLD = {
     "ami-x-iams": "ami_Sout",
     "ami-x-skl": "ami_Xiug",
     "ami-x-pswl": "ami_Coas",
@@ -115,6 +115,6 @@ TRANSLATION_LANGUAGE_CODES = {
     "xnb": "xnb_Kana",
 }
 
-LANGUAGE_CODES = {}
-for _language_code, _nllb_code in TRANSLATION_LANGUAGE_CODES.items():
-    LANGUAGE_CODES[_nllb_code] = _language_code
+LANGUAGE_CODES_OLD2NEW = {}
+for _language_code, _nllb_code in LANGUAGE_CODES_NEW2OLD.items():
+    LANGUAGE_CODES_OLD2NEW[_nllb_code] = _language_code
