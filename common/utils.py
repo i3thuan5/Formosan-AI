@@ -172,6 +172,8 @@ def render_demo(demo_md_filename="", js=None, css_paths=[]):
             'SRT字幕語音辨識系統操作手冊.pdf',
         ],
         favicon_path=COMMON_STATIC_ROOT / 'favicon' / 'favicon.svg',
+        footer_links=['api', 'settings'],
+        run_history=False,
     )
 
 
