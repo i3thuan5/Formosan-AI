@@ -22,7 +22,7 @@ sys.path.insert(0, str(REPO_ROOT / "tts"))
 sys.path.insert(0, str(REPO_ROOT / "common"))
 from formosan_tts import FormosanTTS, load_g2p  # noqa: E402
 from huggingface_hub import hf_hub_download  # noqa: E402
-from languages import FORMOSAN_LANGUAGES_MAP, LANGUAGE_CODES  # noqa: E402
+from languages import LANGUAGE_NAMES  # noqa: E402
 
 DATA_DIR = REPO_ROOT / "kithann" / "E樂園"
 SENTENCE_XML_DIR = DATA_DIR / "E樂園 - 句型篇國中" / "xml"
@@ -32,8 +32,10 @@ EXAMPLES_PATH = REPO_ROOT / "tts" / "configs" / "examples.yaml"
 MODELS_PATH = REPO_ROOT / "tts" / "configs" / "models.yaml"
 OUTPUT = Path(__file__).resolve().parent / "sentences.yaml"
 
-# 方言名稱是「方言＋族名＋語」，這些族要拆成「族_方言」
-MULTI_DIALECT = ["阿美", "泰雅", "賽德克", "布農", "排灣", "魯凱", "卑南"]
+# 語言別名稱（如「海岸阿美語」）→ 語言別代碼（如 ami-x-pswl）
+LANGUAGE_NAME_TO_CODE = {}
+for _language_code, _name in LANGUAGE_NAMES.items():
+    LANGUAGE_NAME_TO_CODE[_name] = _language_code
 MIN_WORDS = 3
 MAX_WORDS = 8
 COUNT = 8
@@ -53,21 +55,13 @@ def normalize(text):
     return re.sub(r"[’']", "ʼ", text)
 
 
-def language_key(name):
-    name = name.removesuffix("語")
-    for ethnicity in MULTI_DIALECT:
-        if name.endswith(ethnicity) and name != ethnicity:
-            return f"{ethnicity}_{name.removesuffix(ethnicity)}"
-    return name
-
-
 def dialects():
     """方言編號 → 語別（和 examples.yaml 的 key 相同）。"""
     result = {}
     for line in DIALECT_LIST.read_text(encoding="utf-8-sig").splitlines():
         match = re.match(r"\s*(\d+):\s*(\S+)", line)
         if match:
-            result[match.group(1)] = language_key(match.group(2))
+            result[match.group(1)] = match.group(2)
     return result
 
 
@@ -123,8 +117,8 @@ G2P = G2POnly()
 
 
 def convertible(text, language):
-    # language 是語別名稱（如「阿美_海岸」），模型用的是語別代碼（如 ami-x-pswl）
-    lang_code = LANGUAGE_CODES[FORMOSAN_LANGUAGES_MAP[language]]
+    # language 是語言別名稱（如「海岸阿美語」），模型用的是語言別代碼（如 ami-x-pswl）
+    lang_code = LANGUAGE_NAME_TO_CODE[language]
     try:
         FormosanTTS.text_to_ipa(G2P, text, lang_code)
     except ValueError:

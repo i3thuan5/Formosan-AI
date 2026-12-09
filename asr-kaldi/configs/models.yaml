@@ -19,22 +19,22 @@ formosan-kaldi-250514:
     formosan_xnb: ${load_vosk:ithuan/kaldi_formosan_250514_Kanakanavu}
 
   dialect_mapping:
-    阿美: formosan_ami
-    泰雅: formosan_tay
-    排灣: formosan_pwn
-    布農: formosan_bnn
-    卑南: formosan_pyu
-    魯凱: formosan_dru
-    鄒: formosan_tsu
-    賽夏: formosan_xsy
-    雅美: formosan_tao
-    邵: formosan_ssf
-    噶瑪蘭: formosan_ckv
-    太魯閣: formosan_trv
-    撒奇萊雅: formosan_szy
-    賽德克: formosan_sdq
-    拉阿魯哇: formosan_sxr
-    卡那卡那富: formosan_xnb
+    阿美語: formosan_ami
+    泰雅語: formosan_tay
+    排灣語: formosan_pwn
+    布農語: formosan_bnn
+    卑南語: formosan_pyu
+    魯凱語: formosan_dru
+    鄒語: formosan_tsu
+    賽夏語: formosan_xsy
+    雅美語: formosan_tao
+    邵語: formosan_ssf
+    噶瑪蘭語: formosan_ckv
+    太魯閣語: formosan_trv
+    撒奇萊雅語: formosan_szy
+    賽德克語: formosan_sdq
+    拉阿魯哇語: formosan_sxr
+    卡那卡那富語: formosan_xnb
 
 formosan-kaldi-241014:
   model:
@@ -56,19 +56,19 @@ formosan-kaldi-241014:
     formosan_xnb: ${load_vosk:united-link/kaldi-formosan-xnb}
 
   dialect_mapping:
-    阿美: formosan_ami
-    泰雅: formosan_tay
-    排灣: formosan_pwn
-    布農: formosan_bnn
-    卑南: formosan_pyu
-    魯凱: formosan_dru
-    鄒: formosan_tsu
-    賽夏: formosan_xsy
-    雅美: formosan_tao
-    邵: formosan_ssf
-    噶瑪蘭: formosan_ckv
-    太魯閣: formosan_trv
-    撒奇萊雅: formosan_szy
-    賽德克: formosan_sdq
-    拉阿魯哇: formosan_sxr
-    卡那卡那富: formosan_xnb
+    阿美語: formosan_ami
+    泰雅語: formosan_tay
+    排灣語: formosan_pwn
+    布農語: formosan_bnn
+    卑南語: formosan_pyu
+    魯凱語: formosan_dru
+    鄒語: formosan_tsu
+    賽夏語: formosan_xsy
+    雅美語: formosan_tao
+    邵語: formosan_ssf
+    噶瑪蘭語: formosan_ckv
+    太魯閣語: formosan_trv
+    撒奇萊雅語: formosan_szy
+    賽德克語: formosan_sdq
+    拉阿魯哇語: formosan_sxr
+    卡那卡那富語: formosan_xnb

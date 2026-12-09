@@ -82,7 +82,7 @@ BASE_URL=... python tests/production_tests/run_all.py --services asr
 | `pages` | 四個服務的 `/`、`/config`（要是 JSON）、`/favicon.ico`、`/theme.css`、`common_static` 的 logo 都回 200。抓得到 image 少複製 common 檔案、反向代理路徑設錯 |
 | `asr` | 送 mp4 到 `/generate_srt`。回傳要能拆成 cue，每個 cue 有序號、時間戳、`族語：`、`華語：` 四行；海岸阿美語的族語行要非空 |
 | `asr-kaldi` | 送 mp3 到 `/automatic_speech_recognition`。回傳要是字串；阿美族別要非空 |
-| `mt` | `/translate`（族語 ⮕ 華語）與 `/translate_1`（華語 ⮕ 族語）。阿美_海岸兩個方向都要非空且不等於原文 |
+| `mt` | `/translate`（族語 ⮕ 華語）與 `/translate_1`（華語 ⮕ 族語）。海岸阿美語兩個方向都要非空且不等於原文 |
 | `tts` | `/synthesize` 的音檔要是 24 kHz wav、長於 0.5 秒、RMS 高於門檻（非靜音）；另含既有的 API 約定、語別合成與已知 bug 回歸 |
 | `tts` 同時合成 | `/synthesize` 與 `/default_speaker_tts` 先分別打、再同時打 5 輪、再分別打。出現 tts 端例外（`AppError`）就是失敗：沒保護時 F5-TTS 的快取會錯亂，甚至卡住到重啟。只有逾時沒有例外時印警告 |
 | `mt` → `tts` | 端到端：先切族別再呼叫 MT `/synthesize`，要回傳音檔。這條路才會經過「mt 容器 → 公開網域 → tts」，可以抓到 hairpin NAT 不通、`SAPOLITA_WEBSITE_HOST` 設錯、tts 還沒部署新版 |

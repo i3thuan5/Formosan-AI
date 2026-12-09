@@ -1,7 +1,7 @@
 # 給 tests/tts_speakers/check_tts_speakers.py 用的短句，每個語別不重複。
 # 由 build_sentences.py 從 kithann/E樂園 產生，要改請改腳本後重新產生。
 ---
-阿美_海岸:
+海岸阿美語:
   - text: Mamaan aca, kiso hani?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 9900 B）
@@ -26,7 +26,7 @@
   - text: O wawa nira koni.
     zh: 這是她的小孩。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 9872 B）
-阿美_恆春:
+恆春阿美語:
   - text: Ngaʼay ho kiso?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 10056 A）
@@ -51,7 +51,7 @@
   - text: O nima koraan a siri?
     zh: 這是誰的羊？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 10027 A）
-阿美_馬蘭:
+馬蘭阿美語:
   - text: Ngaʼayho ko miso?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 9978 A）
@@ -76,7 +76,7 @@
   - text: O no mira a wawa konini.
     zh: 這是她的小孩。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 9950 B）
-阿美_南勢:
+南勢阿美語:
   - text: Kapah haw kisu?
     zh: 你好嗎?
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 9744 A）
@@ -101,7 +101,7 @@
   - text: U nira a siri kiniyan.
     zh: 這是他的羊。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 9715 B）
-阿美_秀姑巒:
+秀姑巒阿美語:
   - text: Mamaan aca, kiso i?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 9822 B）
@@ -126,7 +126,7 @@
   - text: O siri niira kinian.
     zh: 這是他的羊。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 9793 B）
-泰雅_四季:
+四季泰雅語:
   - text: blaq su ga?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 10446 A）
@@ -151,7 +151,7 @@
   - text: musa su inu cugan?
     zh: 你明天要去哪裡？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 10419 A）
-泰雅_賽考利克:
+賽考利克泰雅語:
   - text: lokah suʼ ga?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 10134 A）
@@ -176,7 +176,7 @@
   - text: musaʼ suʼ inuʼ?
     zh: 你現在要去哪裡？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 10109 A）
-泰雅_萬大:
+萬大泰雅語:
   - text: ramas cu, isuʼ ga?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 10368 B）
@@ -201,7 +201,7 @@
   - text: mit ni imaʼ kani?
     zh: 這是誰的羊？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 10339 A）
-泰雅_汶水:
+汶水泰雅語:
   - text: lawkah suʼ quw?
     zh: 你好嗎?
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 10290 A）
@@ -226,7 +226,7 @@
   - text: minusaʼ cimuw inuʼ cu hisaʼ?
     zh: 你們昨天去哪裡？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 10264 A）
-泰雅_宜蘭澤敖利:
+宜蘭澤敖利泰雅語:
   - text: lokah su ga?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 10524 A）
@@ -251,7 +251,7 @@
   - text: musa cu rgyax cuxan.
     zh: 我明天要去山上。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 10497 B）
-泰雅_澤敖利:
+澤敖利泰雅語:
   - text: lawkah su ga?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 10212 A）
@@ -276,7 +276,7 @@
   - text: musa kuzing rgyax sasan.
     zh: 我明天要去山上。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 10185 B）
-布農_郡群:
+郡群布農語:
   - text: Adu masial kasu?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 11382 A）
@@ -301,7 +301,7 @@
   - text: Adu utan sa-ia?
     zh: 那是地瓜嗎？
     source: 族語E樂園 句型篇國中 生活百句「是非問句」（autoId 11315 A）
-布農_卡群:
+卡群布農語:
   - text: Macial amin, miqumicang.
     zh: 我也很好，謝謝你。
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 11148 C）
@@ -326,7 +326,7 @@
   - text: Mun icaq asu laqbing?
     zh: 你明天要去哪裡？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 11121 A）
-布農_巒群:
+巒群布農語:
   - text: Masvala saak, masvala asu amin?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 11304 B）
@@ -351,7 +351,7 @@
   - text: Uu! Isnanava-an saak.
     zh: 是/對，我是學生。
     source: 族語E樂園 句型篇國中 生活百句「是非問句」（autoId 11239 B）
-布農_丹群:
+丹群布農語:
   - text: Uninang, maquaqin aas?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 11226 B）
@@ -376,7 +376,7 @@
   - text: Isimaq a sidi-un?
     zh: 這是誰的羊？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 11197 A）
-布農_卓群:
+卓群布農語:
   - text: Macial amin. Miqumicang.
     zh: 我也很好，謝謝你。
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 11070 C）
@@ -401,7 +401,7 @@
   - text: Icima ca sidi dii?
     zh: 這是誰的羊？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 11041 A）
-卡那卡那富:
+卡那卡那富語:
   - text: mamanʉng kara kasu?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 12474 A）
@@ -426,7 +426,7 @@
   - text: te kasu mokasa nan nura?
     zh: 你明天要去哪裡？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 12447 A）
-噶瑪蘭:
+噶瑪蘭語:
   - text: nengi isu ni?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 12318 A）
@@ -451,7 +451,7 @@
   - text: en. qawpiR ʼnay.
     zh: 是/對，那是地瓜。
     source: 族語E樂園 句型篇國中 生活百句「是非問句」（autoId 12251 B）
-排灣_中:
+中排灣語:
   - text: navenala aken, sa tisun?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 11616 B）
@@ -476,7 +476,7 @@
   - text: ui, vurati azua.
     zh: 是/對，那是地瓜。
     source: 族語E樂園 句型篇國中 生活百句「是非問句」（autoId 11549 B）
-排灣_東:
+東排灣語:
   - text: na tarivak sun?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 11460 A）
@@ -501,7 +501,7 @@
   - text: nima cu a aljak?
     zh: 這是誰的小孩？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 11432 A）
-排灣_北:
+北排灣語:
   - text: ui nasuljivat aken, ʼau namakuda sun?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 11538 B）
@@ -526,7 +526,7 @@
   - text: ʼiyu nimadju aicu
     zh: 這是他的羊。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 11509 B）
-排灣_南:
+南排灣語:
   - text: ui, nanguanguaq a en, a tisun?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 11694 B）
@@ -551,7 +551,7 @@
   - text: nimadju cu a sizi.
     zh: 這是他的羊。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 11665 B）
-卑南_建和:
+建和卑南語:
   - text: ʼinava u diya?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 12864 A）
@@ -576,7 +576,7 @@
   - text: mukuwa mu i iyan a adaman?
     zh: 你們昨天去哪裡？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 12838 A）
-卑南_南王:
+南王卑南語:
   - text: inaba yu driya?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 12630 A）
@@ -601,7 +601,7 @@
   - text: idri i, nantu siri.
     zh: 這是他的羊。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 12601 B）
-卑南_西群:
+西群卑南語:
   - text: ʼinava u ziya?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 12786 A）
@@ -626,7 +626,7 @@
   - text: ni eman alrak i ini?
     zh: 這是誰的小孩？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 12758 A）
-卑南_知本:
+知本卑南語:
   - text: ʼinava u ziya?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 12708 A）
@@ -651,7 +651,7 @@
   - text: awa u i iyan harem?
     zh: 你現在要去哪裡？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 12683 A）
-魯凱_大武:
+大武魯凱語:
   - text: eene, mwadringadringadhaku, kusu?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 11928 B）
@@ -676,7 +676,7 @@
   - text: mwalregelregenai ku dhaa.
     zh: 我們昨天去山上。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 11902 B）
-魯凱_多納:
+多納魯凱語:
   - text: ipoyingaw kake, si koso ka?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 12006 B）
@@ -701,7 +701,7 @@
   - text: ʼayini, koisang kini.
     zh: 不，他是醫生。
     source: 族語E樂園 句型篇國中 生活百句「是非問句」（autoId 11942 B）
-魯凱_東:
+東魯凱語:
   - text: miyako, mwadringadringai, maelranenga.
     zh: 我也很好，謝謝你。
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 11772 C）
@@ -726,7 +726,7 @@
   - text: kaivai ka yainiya ka boʼaʼe
     zh: 這是他的羊。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 11743 B）
-魯凱_茂林:
+茂林魯凱語:
   - text: margi kɨkɨ, tumanesuni?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 12084 B）
@@ -751,7 +751,7 @@
   - text: iyo, burathi kdroo.
     zh: 是/對，那是地瓜。
     source: 族語E樂園 句型篇國中 生活百句「是非問句」（autoId 12017 B）
-魯凱_萬山:
+萬山魯凱語:
   - text: aikaʼo ka polringaao?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 12162 A）
@@ -776,7 +776,7 @@
   - text: iaʼe, maihange ana.
     zh: 是/對，那是地瓜。
     source: 族語E樂園 句型篇國中 生活百句「是非問句」（autoId 12095 B）
-魯凱_霧臺:
+霧臺魯凱語:
   - text: maialria ku, maelanenga!
     zh: 我也很好，謝謝你。
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 11850 C）
@@ -801,7 +801,7 @@
   - text: kikay lalake ki alisu.
     zh: 這是她的小孩。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 11822 B）
-拉阿魯哇:
+拉阿魯哇語:
   - text: tam mavacangʉa ku, auninu i?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 12552 B）
@@ -826,7 +826,7 @@
   - text: aaʼʉ, kanaʼana ia mairangʉ.
     zh: 是/對，那是地瓜。
     source: 族語E樂園 句型篇國中 生活百句「是非問句」（autoId 12485 B）
-賽夏:
+賽夏語:
   - text: Soʼo kayzaeh ay?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 10680 A）
@@ -851,7 +851,7 @@
   - text: hiza ʼaewpir ay?
     zh: 那是地瓜嗎？
     source: 族語E樂園 句型篇國中 生活百句「是非問句」（autoId 10613 A）
-撒奇萊雅:
+撒奇萊雅語:
   - text: amahica isu i?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 13020 B）
@@ -876,7 +876,7 @@
   - text: u wawa niza kuyni.
     zh: 這是她的小孩。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 12992 B）
-賽德克_德鹿谷:
+德鹿谷賽德克語:
   - text: Embiyax su hug?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 10992 A）
@@ -901,7 +901,7 @@
   - text: Blbul ka gaga hug?
     zh: 那是香蕉嗎？
     source: 族語E樂園 句型篇國中 生活百句「是非問句」（autoId 10926 A）
-賽德克_都達:
+都達賽德克語:
   - text: Malu su hu?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 10836 A）
@@ -926,7 +926,7 @@
   - text: Laqi niya ni.
     zh: 這是她的小孩。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 10808 B）
-賽德克_德固達雅:
+德固達雅賽德克語:
   - text: Sndamac su bale!
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 10914 A）
@@ -951,7 +951,7 @@
   - text: Mnusa namu inu ka ciga?
     zh: 你們昨天去哪裡？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 10888 A）
-邵:
+邵語:
   - text: maqitan yaku. miakuza ihu?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 10758 B）
@@ -976,7 +976,7 @@
   - text: haya thithu a sisi.
     zh: 這是他的羊。
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 10729 B）
-太魯閣:
+太魯閣語:
   - text: Embiyax su hug?
     zh: 你好嗎？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 12240 A）
@@ -1001,7 +1001,7 @@
   - text: Mnsa namu inu ka shiga?
     zh: 你們昨天去哪裡？
     source: 族語E樂園 句型篇國中 生活百句「訊息問句」（autoId 12214 A）
-鄒:
+鄒語:
   - text: ʼa leaʼu ʉmʼʉmnʉ, leako mainenu?
     zh: 我很好，你呢？
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 12396 B）
@@ -1026,7 +1026,7 @@
   - text: lea naʼno tvaezoya icʼo?
     zh: 那個人很勤勞嗎？
     source: 族語E樂園 句型篇國中 生活百句「是非問句」（autoId 12344 A）
-雅美:
+雅美語:
   - text: ya meyngen o mata ko.
     zh: 我的眼睛痛。
     source: 族語E樂園 句型篇國中 生活百句「問候道別謝謝」（autoId 12943 B）

@@ -7,11 +7,11 @@ import torch
 import uvicorn
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from languages import DEFAULT_GROUP, LANGUAGE_GROUPS
+from languages import DEFAULT_GROUP, LANGUAGES_BY_GROUP
 from orthography import normalize
 from subtitles import render_srt
 from translation import Translator
-from utils import render_demo
+from utils import render_demo, tsoo_ai_tsu_i
 from whisper import load_audio, load_model
 
 SAMPLING_RATE = 16000
@@ -62,14 +62,14 @@ with render_demo(
     with gr.Row():
         with gr.Column():
             group_input = gr.Radio(
-                choices=list(LANGUAGE_GROUPS),
+                choices=list(LANGUAGES_BY_GROUP),
                 value=DEFAULT_GROUP,
                 label="族語別",
                 elem_classes=["sa-radio-equal"],
             )
             language_input = gr.Radio(
-                choices=LANGUAGE_GROUPS[DEFAULT_GROUP],
-                value=LANGUAGE_GROUPS[DEFAULT_GROUP][0][1],
+                choices=LANGUAGES_BY_GROUP[DEFAULT_GROUP],
+                value=LANGUAGES_BY_GROUP[DEFAULT_GROUP][0][1],
                 type="value",
                 label="語言別",
             )
@@ -77,6 +77,7 @@ with render_demo(
             transcribe_button_video = gr.Button("開始辨識", variant="primary")
         with gr.Column():
             srt_output = gr.Textbox(label="辨識結果", lines=12)
+            tsoo_ai_tsu_i()
             download_srt_button = gr.DownloadButton(
                 label="下載 SRT 字幕檔",
                 value=export_srt,
@@ -85,7 +86,7 @@ with render_demo(
             )
 
     def update_languages(group):
-        choices = LANGUAGE_GROUPS[group]
+        choices = LANGUAGES_BY_GROUP[group]
         return gr.Radio(
             choices=choices,
             value=choices[0][1],

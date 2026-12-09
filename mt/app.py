@@ -6,14 +6,24 @@ import torch
 from gradio_client.exceptions import AppError
 from transformers import AutoModelForSeq2SeqLM
 from feedback import FEEDBACK_MAX_LENGTH, save_feedback
-from languages import ETHNICITIES, FORMOSAN_LANGUAGES_MAP, LANGUAGE_CODES
+from languages import (
+    DEFAULT_GROUP,
+    LANGUAGE_CODES_NEW2OLD,
+    LANGUAGE_CODES_OLD2NEW,
+    LANGUAGE_NAMES,
+    LANGUAGES_BY_GROUP,
+)
 from nllb import load_tokenizer, map_sentence_starts
 from orthography import normalize
 from tts_client import TTS_TIMEOUT_SECONDS, TtsClient
-from utils import render_demo, tsoo_khokpih_button
+from utils import render_demo, tsoo_ai_tsu_i, tsoo_khokpih_button
 
 
-CODE_TO_LANGUAGE = {v: k for k, v in FORMOSAN_LANGUAGES_MAP.items()}
+# 翻譯模型的語言代碼（如 ami_Coas）→ 語言別名稱（如 海岸阿美語），
+# 傳給 tts 的 /synthesize，也記在回饋問卷
+CODE_TO_LANGUAGE = {}
+for _nllb_code, _language_code in LANGUAGE_CODES_OLD2NEW.items():
+    CODE_TO_LANGUAGE[_nllb_code] = LANGUAGE_NAMES[_language_code]
 
 MODEL_NAME = "ILRDF/nllb-600m-formosan-all-finetune-v3"
 device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -22,16 +32,16 @@ model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME).to(device)
 tokenizer = load_tokenizer(MODEL_NAME)
 
 
-def get_languages_by_ethnicity(ethnicity: str):
-    return [
-        (k, v)
-        for k, v in FORMOSAN_LANGUAGES_MAP.items()
-        if k.split("_")[0] == ethnicity
-    ]
+def get_languages_by(ethnicity: str):
+    # [(語言別名稱, 翻譯模型的語言代碼)]，順序同 LANGUAGE_GROUPS，第一個是預設
+    languages = []
+    for name, language_code in LANGUAGES_BY_GROUP[ethnicity]:
+        languages.append((name, LANGUAGE_CODES_NEW2OLD[language_code]))
+    return languages
 
 
 def translate(text: str, src_lang: str, tgt_lang: str):
-    text = normalize(text, LANGUAGE_CODES.get(src_lang))
+    text = normalize(text, LANGUAGE_CODES_OLD2NEW.get(src_lang))
     text = map_sentence_starts(text, src_lang, str.lower)
     tokenizer.src_lang = src_lang
 
@@ -47,7 +57,7 @@ def translate(text: str, src_lang: str, tgt_lang: str):
     translated = tokenizer.decode(translated[0], skip_special_tokens=True)
     translated = map_sentence_starts(translated, tgt_lang, str.upper)
 
-    return normalize(translated, LANGUAGE_CODES.get(tgt_lang))
+    return normalize(translated, LANGUAGE_CODES_OLD2NEW.get(tgt_lang))
 
 
 tts_client = TtsClient()
@@ -236,15 +246,15 @@ with render_demo(
     with gr.Tab("族語 ⮕ 華語"):
         to_zh_ethnicity = gr.Radio(
             label="族語別",
-            choices=ETHNICITIES,
-            value="阿美",
+            choices=list(LANGUAGES_BY_GROUP),
+            value=DEFAULT_GROUP,
             elem_classes=["sa-radio-equal"],
         )
         to_zh_src_lang = gr.Radio(
             label="語言別",
-            choices=get_languages_by_ethnicity(to_zh_ethnicity.value),
-            value=get_languages_by_ethnicity(to_zh_ethnicity.value)[0][1],
-            interactive=len(get_languages_by_ethnicity(
+            choices=get_languages_by(to_zh_ethnicity.value),
+            value=get_languages_by(to_zh_ethnicity.value)[0][1],
+            interactive=len(get_languages_by(
                 to_zh_ethnicity.value)) > 1,
         )
         to_zh_tgt_lang = gr.Text(
@@ -254,13 +264,14 @@ with render_demo(
         with gr.Column(elem_classes=["sa-copy-wrap"]):
             to_zh_output = gr.Textbox(label="翻譯結果", lines=6)
             tsoo_khokpih_button(to_zh_output, "複製譯文", "to-zh-output-kopi")
+        tsoo_ai_tsu_i()
         to_zh_survey = build_feedback_survey()
 
         to_zh_ethnicity.change(
             lambda ethnicity: gr.Radio(
-                choices=get_languages_by_ethnicity(ethnicity),
-                value=get_languages_by_ethnicity(ethnicity)[0][1],
-                interactive=len(get_languages_by_ethnicity(ethnicity)) > 1,
+                choices=get_languages_by(ethnicity),
+                value=get_languages_by(ethnicity)[0][1],
+                interactive=len(get_languages_by(ethnicity)) > 1,
             ),
             inputs=to_zh_ethnicity,
             outputs=to_zh_src_lang,
@@ -289,16 +300,16 @@ with render_demo(
         )
         to_formosan_ethnicity = gr.Radio(
             label="族語別",
-            choices=ETHNICITIES,
-            value="阿美",
+            choices=list(LANGUAGES_BY_GROUP),
+            value=DEFAULT_GROUP,
             elem_classes=["sa-radio-equal"],
         )
         to_formosan_tgt_lang = gr.Radio(
             label="語言別",
-            choices=get_languages_by_ethnicity(to_formosan_ethnicity.value),
-            value=get_languages_by_ethnicity(
+            choices=get_languages_by(to_formosan_ethnicity.value),
+            value=get_languages_by(
                 to_formosan_ethnicity.value)[0][1],
-            interactive=len(get_languages_by_ethnicity(
+            interactive=len(get_languages_by(
                 to_formosan_ethnicity.value))
             > 1,
         )
@@ -309,17 +320,19 @@ with render_demo(
             to_formosan_output = gr.Textbox(label="翻譯結果", lines=6)
             tsoo_khokpih_button(
                 to_formosan_output, "複製譯文", "to-formosan-output-kopi")
+        tsoo_ai_tsu_i()
         to_formosan_survey = build_feedback_survey()
         to_formosan_tts_btn = gr.Button("合成語音")
         to_formosan_audio = gr.Audio(
             label="合成結果", buttons=["download"]
         )
+        tsoo_ai_tsu_i()
 
         to_formosan_ethnicity.change(
             lambda ethnicity: gr.Radio(
-                choices=get_languages_by_ethnicity(ethnicity),
-                value=get_languages_by_ethnicity(ethnicity)[0][1],
-                interactive=len(get_languages_by_ethnicity(ethnicity)) > 1,
+                choices=get_languages_by(ethnicity),
+                value=get_languages_by(ethnicity)[0][1],
+                interactive=len(get_languages_by(ethnicity)) > 1,
             ),
             inputs=to_formosan_ethnicity,
             outputs=to_formosan_tgt_lang,
@@ -360,6 +373,15 @@ with render_demo(
     with gr.Accordion("API 變更說明", open=False):
         gr.Markdown(
             """
+202612: 族語別與語言別的名稱改成和官方「族語及語言別名稱」一致，endpoint 名稱沒有變更。
+
+| 項目 | 原本 | 現在 |
+| --- | --- | --- |
+| `/to_zh_languages`、`/to_formosan_languages` 的族語別 | `阿美`、`泰雅`⋯⋯ | `阿美語`、`泰雅語`⋯⋯ |
+| 語言別選項的顯示名稱 | `阿美_海岸`、`卑南_西群`⋯⋯ | `海岸阿美語`、`西群卑南語`⋯⋯ |
+
+語言別代碼（如 `tay_Wand`）、各族語別預設的語言別，以及 `/translate`、`/translate_1`、`/synthesize` 都沒有變更。
+
 202609: 下列 endpoint 有變更。
 
 | 功能 | 原本 | 現在 |
@@ -376,7 +398,7 @@ with render_demo(
 from gradio_client import Client
 
 client = Client("https://ai-labs.ilrdf.org.tw/kari-seejiq-tnpusu-ai-hmjil/")
-client.predict("泰雅", api_name="/to_formosan_languages")
+client.predict("泰雅語", api_name="/to_formosan_languages")
 text = client.predict("我們以前的生活", "zho_Hant", "tay_Wand", api_name="/translate_1")
 audio = client.predict(text, "tay_Wand", api_name="/synthesize")
 ```

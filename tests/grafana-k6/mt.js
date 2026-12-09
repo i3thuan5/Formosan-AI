@@ -17,7 +17,7 @@ import {
 
 const APP = "kari-seejiq-tnpusu-ai-hmjil";
 const MODEL = "mt";
-const AMI = "ami_Xiug"; // 阿美_秀姑巒
+const AMI = "ami_Xiug"; // 秀姑巒阿美語
 const ZH = "zho_Hant";
 
 const CASES = [

@@ -8,8 +8,8 @@ from huggingface_hub import snapshot_download
 from omegaconf import OmegaConf
 
 from formosan_tts import FormosanTTS
-from languages import ETHNICITIES, FORMOSAN_LANGUAGES_MAP, LANGUAGE_CODES
-from utils import render_demo
+from languages import DEFAULT_GROUP, LANGUAGE_NAMES, LANGUAGES_BY_GROUP
+from utils import render_demo, tsoo_ai_tsu_i
 
 try:
     import spaces
@@ -48,18 +48,28 @@ TTS_LOCK = threading.Lock()
 
 refs_config = OmegaConf.to_object(OmegaConf.load("configs/refs.yaml"))
 
-# 語別名稱（如 "阿美_海岸"）→ 模型用的語別代碼（如 "ami-x-pswl"）
+# 語言別名稱（如 "海岸阿美語"）→ 模型用的語言別代碼（如 "ami-x-pswl"）
 LANGUAGE_NAME_TO_CODE = {}
-for _name, _nllb_code in FORMOSAN_LANGUAGES_MAP.items():
-    LANGUAGE_NAME_TO_CODE[_name] = LANGUAGE_CODES[_nllb_code]
+for _language_code, _name in LANGUAGE_NAMES.items():
+    LANGUAGE_NAME_TO_CODE[_name] = _language_code
 
 
-def get_languages_by_ethnicity(ethnicity: str):
+def get_languages_by(ethnicity: str):
     languages = []
-    for name in LANGUAGE_NAME_TO_CODE:
-        if name.split("_")[0] == ethnicity:
-            languages.append(name)
+    for name, _language_code in LANGUAGES_BY_GROUP[ethnicity]:
+        languages.append(name)
     return languages
+
+
+def get_refs_by_language(language: str):
+    return [r for r in refs_config.keys() if r.startswith(language + "_")]
+
+
+def get_refs_by(ethnicity: str):
+    refs = []
+    for language in get_languages_by(ethnicity):
+        refs.extend(get_refs_by_language(language))
+    return refs
 
 
 @gpu_decorator
@@ -150,20 +160,17 @@ with render_demo(
         with gr.Row():
             with gr.Column():
                 default_speaker_ethnicity = gr.Radio(
-                    choices=ETHNICITIES,
+                    choices=list(LANGUAGES_BY_GROUP),
                     label="步驟一：選擇族語別",
-                    value="阿美",
+                    value=DEFAULT_GROUP,
                     elem_classes=["sa-radio-equal"],
                 )
 
-                def get_refs_by_perfix(prefix: str):
-                    return [r for r in refs_config.keys() if r.startswith(prefix)]
-
                 default_speaker_refs = gr.Radio(
-                    choices=get_refs_by_perfix(
+                    choices=get_refs_by(
                         default_speaker_ethnicity.value),
                     label="步驟二：選擇配音員",
-                    value=get_refs_by_perfix(
+                    value=get_refs_by(
                         default_speaker_ethnicity.value)[0],
                 )
 
@@ -180,28 +187,29 @@ with render_demo(
                 default_speaker_audio_output = gr.Audio(
                     label="合成結果", buttons=["download"]
                 )
+                tsoo_ai_tsu_i()
 
     with gr.Tab("自己當配音員"):
         with gr.Row():
             with gr.Column():
                 custom_speaker_ethnicity = gr.Radio(
-                    choices=ETHNICITIES,
+                    choices=list(LANGUAGES_BY_GROUP),
                     label="步驟一：選擇族語別與語言別",
-                    value="阿美",
+                    value=DEFAULT_GROUP,
                     elem_classes=["sa-radio-equal"],
                 )
 
                 custom_speaker_language = gr.Radio(
-                    choices=get_languages_by_ethnicity(
+                    choices=get_languages_by(
                         custom_speaker_ethnicity.value),
-                    value=get_languages_by_ethnicity(
+                    value=get_languages_by(
                         custom_speaker_ethnicity.value)[0],
                     show_label=False,
                 )
 
                 custom_speaker_ref_text_input = gr.Textbox(
                     value=refs_config[
-                        get_refs_by_perfix(custom_speaker_language.value)[0]
+                        get_refs_by_language(custom_speaker_language.value)[0]
                     ]["text"],
                     interactive=False,
                     label="步驟二：點選🎙️錄製一段清楚的聲音（建議 3 秒以上，可念下方句子），或上傳音檔",
@@ -230,11 +238,12 @@ with render_demo(
                 custom_speaker_audio_output = gr.Audio(
                     label="合成結果", buttons=["download"]
                 )
+                tsoo_ai_tsu_i()
 
     default_speaker_ethnicity.change(
         lambda ethnicity: gr.Radio(
-            choices=get_refs_by_perfix(ethnicity),
-            value=get_refs_by_perfix(ethnicity)[0],
+            choices=get_refs_by(ethnicity),
+            value=get_refs_by(ethnicity)[0],
         ),
         inputs=[default_speaker_ethnicity],
         outputs=[default_speaker_refs],
@@ -266,7 +275,7 @@ with render_demo(
     ):
         # 給其他服務（如 mt）呼叫，用該語言別第一位配音員合成。
         # 用 Textbox 當輸入，才不會受 Radio choices 限制。
-        refs = get_refs_by_perfix(language + "_")
+        refs = get_refs_by_language(language)
         if len(refs) == 0:
             raise gr.Error(f"不支援的語言別：{language}")
         return default_speaker_tts(refs[0], text)
@@ -287,9 +296,9 @@ with render_demo(
 
     custom_speaker_ethnicity.change(
         lambda ethnicity: gr.Radio(
-            choices=get_languages_by_ethnicity(ethnicity),
-            value=get_languages_by_ethnicity(ethnicity)[0],
-            visible=len(get_languages_by_ethnicity(ethnicity)) > 1,
+            choices=get_languages_by(ethnicity),
+            value=get_languages_by(ethnicity)[0],
+            visible=len(get_languages_by(ethnicity)) > 1,
         ),
         inputs=[custom_speaker_ethnicity],
         outputs=[custom_speaker_language],
@@ -297,7 +306,7 @@ with render_demo(
 
     custom_speaker_language.change(
         lambda lang: gr.Textbox(
-            value=refs_config[get_refs_by_perfix(lang)[0]]["text"],
+            value=refs_config[get_refs_by_language(lang)[0]]["text"],
         ),
         inputs=[custom_speaker_language],
         outputs=[custom_speaker_ref_text_input],
@@ -325,3 +334,37 @@ with render_demo(
         ],
         outputs=[custom_speaker_audio_output],
     )
+
+    with gr.Accordion("API 變更說明", open=False):
+        gr.Markdown(
+            """
+202612: 族語別、語言別與配音員的名稱改成和官方「族語及語言別名稱」一致，endpoint 名稱沒有變更。
+
+| 項目 | 原本 | 現在 |
+| --- | --- | --- |
+| `/synthesize`、`/custom_speaker_tts` 的語言別 | `阿美_海岸`、`卑南_西群`⋯⋯ | `海岸阿美語`、`西群卑南語`⋯⋯ |
+| `/default_speaker_tts` 的配音員 | `阿美_海岸_男聲`⋯⋯ | `海岸阿美語_男聲`⋯⋯ |
+| 切換族語別（`/lambda`、`/lambda_1`）的族語別 | `阿美`、`泰雅`⋯⋯ | `阿美語`、`泰雅語`⋯⋯ |
+
+配音員改照語言別的官方順序排列，切換族語別後預設的配音員，下列族語別有改變：
+
+| 族語別 | 原本 | 現在 |
+| --- | --- | --- |
+| 阿美語 | `阿美_海岸_男聲` | `南勢阿美語_女聲` |
+| 泰雅語 | `泰雅_四季_女聲` | `賽考利克泰雅語_男聲` |
+| 排灣語 | `排灣_中_男聲` | `東排灣語_男聲` |
+| 布農語 | `布農_郡群_男聲` | `卓群布農語_女聲` |
+| 卑南語 | `卑南_建和_女聲` | `南王卑南語_女聲` |
+| 魯凱語 | `魯凱_大武_女聲` | `東魯凱語_女聲` |
+| 賽德克語 | `賽德克_德鹿谷_女聲` | `都達賽德克語_女聲` |
+
+`/synthesize` 不受 session 影響，可以直接呼叫，例如：
+
+```python
+from gradio_client import Client
+
+client = Client("https://ai-labs.ilrdf.org.tw/hnang-kari-ai-asi-sluhay/")
+audio = client.predict("萬大泰雅語", "lokah su", api_name="/synthesize")
+```
+"""
+        )
