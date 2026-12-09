@@ -3,6 +3,12 @@
  * 外觀照 ai-labs ê Bootstrap 5.2 + sapolita.css，干焦寫 HTML 有用著ê class。
  */
 
+/* footer ê margin 會露出 <body> ê背景。Gradio 干焦用作業系統ê深淺色決定 <body> 背景，
+   佇「設定」切換主題袂綴咧變，所以改用 Gradio 主題ê背景色 */
+body {
+  background: var(--body-background-fill);
+}
+
 /* ---- 版面：選單囥佇 <gradio-app> 頭前，footer 囥後壁 ---- */
 .sa-sticky-top {
   position: sticky;
