@@ -149,10 +149,6 @@ formosan-ai-common      FROM scratch，共用檔案             ← 四個服務
 BASE_URL=https://<受測主機> tox -e production_tests
 ```
 
-## 發佈
-
-目前未設置自動發佈（CD），請人工發佈。
-
 ## 測試機編譯 docker 指令
 
 ```bash
