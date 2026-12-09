@@ -213,6 +213,13 @@ input[type='radio']:focus {
   min-width: 0;
 }
 
+/* 佇 AI 產出結果（辨識、合成、翻譯）下跤ê小字提醒 */
+.gradio-container .sa-ai-tsu-i,
+.gradio-container .sa-ai-tsu-i p {
+  font-size: var(--text-xs);
+  color: var(--body-text-color-subdued);
+}
+
 /* Gradio 設定面板干焦留「顯示主題」佮「語言」，藏 PWA 佮 Screen Studio */
 .api-docs-wrap .banner-wrap:has(> .record-button),
 .api-docs-wrap .banner-wrap:has(+ .banner-wrap > .record-button) {

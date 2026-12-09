@@ -400,7 +400,7 @@ Ira ko sasowalen ako, itiya:ay ho᷃ a ʼorip niyam, no toʼas, maan ko iraay aw
 | `我要說的是` | 華⮕族 | `o sasowalen no mako haw i` |
 | `我們以前的生活` | 華⮕族 | `o ʼorip no niyam itiyaho` |
 
-`tts`（`阿美_秀姑巒_女聲1`）：回傳合成好的 wav，例如
+`tts`（`秀姑巒阿美語_女聲1`）：回傳合成好的 wav，例如
 `https://ai-labs.ilrdf.org.tw/hnang-kari-ai-asi-sluhay/gradio_api/file=/tmp/gradio/{hash}/audio.wav`。
 
 ### 注意事項

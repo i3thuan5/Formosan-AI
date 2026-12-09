@@ -10,31 +10,37 @@ from timing import check_threshold, warm_up
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "common"))
-from languages import FORMOSAN_LANGUAGES_MAP  # noqa: E402
+from languages import LANGUAGE_GROUPS, LANGUAGE_CODES_NEW2OLD  # noqa: E402
 
 SERVICE = "mt"
 APP_PATH = "kari-seejiq-tnpusu-ai-hmjil"
-AMIS_LANGUAGE = "阿美_海岸"
+AMIS_LANGUAGE = "海岸阿美語"
 CHINESE_CODE = "zho_Hant"
 # 取自 tests/data 那段影片的辨識結果
 FORMOSAN_TEXT = "sosowalen ako itiya:ayho a ʼorip niyam"
 CHINESE_TEXT = "我們以前的生活"
 TO_ZH_LANGUAGES_API_NAME = "/to_zh_languages"
 
+# 語言別名稱（如「海岸阿美語」）→ (族語別, 翻譯模型的語言代碼)，順序同 LANGUAGE_GROUPS
+LANGUAGES = {}
+for _group, _languages in LANGUAGE_GROUPS:
+    for _name, _language_code in _languages:
+        LANGUAGES[_name] = (_group, LANGUAGE_CODES_NEW2OLD[_language_code])
+
 
 def all_languages():
-    return list(FORMOSAN_LANGUAGES_MAP)
+    return list(LANGUAGES)
 
 
 def to_chinese(client, language, code):
     # 「族語 ⮕ 華語」的語別也是 Radio，同樣要先切換族別
-    client.predict(language.split("_")[0], api_name=TO_ZH_LANGUAGES_API_NAME)
+    client.predict(LANGUAGES[language][0], api_name=TO_ZH_LANGUAGES_API_NAME)
     return client.predict(FORMOSAN_TEXT, code, CHINESE_CODE, api_name="/translate")
 
 
 def to_formosan(client, language, code):
     # 「華語 ⮕ 族語」的語別是 Radio，要先在同一個 session 切換族別，choices 才會包含該語別
-    client.predict(language.split("_")[0], api_name="/to_formosan_languages")
+    client.predict(LANGUAGES[language][0], api_name="/to_formosan_languages")
     return client.predict(CHINESE_TEXT, CHINESE_CODE, code, api_name="/translate_1")
 
 
@@ -74,12 +80,12 @@ def run(client, languages, failures, warnings):
     print(f"\n[mt] 雙向翻譯 {len(languages)} 個語別：{'、'.join(languages)}")
     warm_up(
         SERVICE,
-        lambda: to_chinese(client, AMIS_LANGUAGE, FORMOSAN_LANGUAGES_MAP[AMIS_LANGUAGE]),
+        lambda: to_chinese(client, AMIS_LANGUAGE, LANGUAGES[AMIS_LANGUAGE][1]),
         warnings,
     )
 
     for language in languages:
-        code = FORMOSAN_LANGUAGES_MAP[language]
+        code = LANGUAGES[language][1]
         seconds = check(
             f"{language} 族語 ⮕ 華語",
             check_to_chinese(client, language, code, warnings),
