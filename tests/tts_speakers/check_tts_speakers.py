@@ -81,12 +81,6 @@ def language_of(speaker):
     return re.sub(r"_[男女]聲[12]?", "", speaker)
 
 
-def ethnicity_of(speaker):
-    language = language_of(speaker)
-    # --refs-rev 指到改名前的 commit 時，配音員是「阿美_海岸_男聲」，族別是「阿美」
-    return GROUP_OF_LANGUAGE.get(language, language.split("_")[0])
-
-
 def expected_gender(speaker):
     if "女聲" in speaker:
         return "女"
@@ -236,7 +230,7 @@ def run(client, speakers, refs, examples, sentences, ref_wav, samples, failures,
             continue
 
         # 每位配音員前都切換一次族別，同一個 session 的 Radio choices 才會包含他
-        ethnicity = ethnicity_of(speaker)
+        ethnicity = GROUP_OF_LANGUAGE[language_of(speaker)]
 
         def switch():
             client.predict(ethnicity, api_name=found["endpoint"])
@@ -286,14 +280,10 @@ def main():
     examples = yaml.safe_load(read_repo_file(EXAMPLES_PATH, args.refs_rev).decode("utf-8"))
     if args.refs_rev:
         # 人工試聽的紀錄是針對參考音檔，舊版本用的是同一個音檔就沿用工作目錄的紀錄
-        # 用音檔對應，配音員改名了也對得上
         current = yaml.safe_load(read_repo_file(REFS_PATH, None).decode("utf-8"))
-        current_by_wav = {}
-        for now in current.values():
-            current_by_wav[now.get("wav")] = now
-        for ref in refs.values():
-            now = current_by_wav.get(ref.get("wav"))
-            if now is None:
+        for speaker, ref in refs.items():
+            now = current.get(speaker) or {}
+            if now.get("wav") != ref.get("wav"):
                 continue
             for key in ["gender_confirmed", "gender_unstable", "gender_checked"]:
                 if key in now:
