@@ -212,3 +212,9 @@ input[type='radio']:focus {
   width: auto;
   min-width: 0;
 }
+
+/* Gradio 設定面板干焦留「顯示主題」佮「語言」，藏 PWA 佮 Screen Studio */
+.api-docs-wrap .banner-wrap:has(> .record-button),
+.api-docs-wrap .banner-wrap:has(+ .banner-wrap > .record-button) {
+  display: none !important;
+}
