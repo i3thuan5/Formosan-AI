@@ -1,7 +1,7 @@
 /*global open*/
 
 // asr／族語逐字稿辨識系統（Whisper）延遲測試
-// 線上 API：https://ai-labs.ilrdf.org.tw/sapolita/?view=api
+// 線上網址：https://ai-labs.ilrdf.org.tw/sapolita/（API 文件：點頁尾「Use via API」）
 // 測試資料：../data/海岸阿美語-曾玉蘭-個人生命史-短.mp4（原始檔，10.18 秒）
 
 import {

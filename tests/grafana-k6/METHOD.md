@@ -5,14 +5,14 @@
 
 ## 一、受測的線上 API
 
-本測試**不會**在本機啟動服務，直接打線上站台：
+本測試**不會**在本機啟動服務，直接打線上站台。各 endpoint 的參數，開線上網址後點頁尾「Use via API」查看：
 
-| 本專案資料夾 | 系統名稱 | 線上 API | Gradio endpoint |
+| 本專案資料夾 | 系統名稱 | 線上網址 | Gradio endpoint |
 | --- | --- | --- | --- |
-| `asr/` | 族語逐字稿辨識系統（Whisper） | <https://ai-labs.ilrdf.org.tw/sapolita/?view=api> | `/generate_srt` |
-| `asr-kaldi/` | 族語語音辨識系統（Kaldi／Vosk） | <https://ai-labs.ilrdf.org.tw/sapolita-kaldi/?view=api> | `/automatic_speech_recognition` |
-| `tts/` | 族語語音合成系統（F5-TTS） | <https://ai-labs.ilrdf.org.tw/hnang-kari-ai-asi-sluhay/?view=api> | `/default_speaker_tts` |
-| `mt/` | 族語基礎翻譯系統（NLLB-600M） | <https://ai-labs.ilrdf.org.tw/kari-seejiq-tnpusu-ai-hmjil/?view=api> | `/translate`、`/translate_1` |
+| `asr/` | 族語逐字稿辨識系統（Whisper） | <https://ai-labs.ilrdf.org.tw/sapolita/> | `/generate_srt` |
+| `asr-kaldi/` | 族語語音辨識系統（Kaldi／Vosk） | <https://ai-labs.ilrdf.org.tw/sapolita-kaldi/> | `/automatic_speech_recognition` |
+| `tts/` | 族語語音合成系統（F5-TTS） | <https://ai-labs.ilrdf.org.tw/hnang-kari-ai-asi-sluhay/> | `/default_speaker_tts` |
+| `mt/` | 族語基礎翻譯系統（NLLB-600M） | <https://ai-labs.ilrdf.org.tw/kari-seejiq-tnpusu-ai-hmjil/> | `/translate`、`/translate_1` |
 
 ## 二、測試資料
 

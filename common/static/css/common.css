@@ -1,5 +1,6 @@
 @import url(https://tauhu.tw/tauhu-oo.css);
-:root {
+:root,
+:root .dark {
   --sa-primary-darker: #AC370C;
   --bs-success: #2F5ACB;
   --bs-suceess-lighter:#EAEFFA;
@@ -13,6 +14,10 @@
   --size-3: 1.375rem;
   --size-5: 2.125rem;
 }
+:root .dark {
+  --body-text-color-subdued: var(--neutral-300);
+}
+
 .visually-hidden, .visually-hidden-focusable:not(:focus):not(:focus-within) {
   position: absolute !important;
   width: 1px !important;
@@ -50,9 +55,6 @@ a.sa-link:focus-visible,
 }
 .m-1 {
   margin: .25rem !important;
-}
-footer[class^="svelte"]{
-  display: none !important;
 }
 .sa-legend {
   float: left;
@@ -155,6 +157,22 @@ input[type='radio']:focus {
 .audio-container [data-testid="source-select"] button[aria-label="Record audio"]::after {
   content: "開始錄音";
 }
+.audio-container .controls .mic-select {
+  max-width: 100%;
+  padding: 0 var(--spacing-lg);
+}
+.audio-container .controls .stop-button,
+.audio-container .controls .stop-button-paused,
+.audio-container .controls .pause-button,
+.audio-container .controls .resume-button {
+  width: auto;
+  min-width: var(--size-20);
+  white-space: nowrap;
+}
+.audio-container .controls .stop-button,
+.audio-container .controls .stop-button-paused {
+  padding-right: var(--spacing-xl);
+}
 
 /* 族語別等選項：每個選項一樣闊 */
 .gradio-container .sa-radio-equal .wrap:has(> label) {
@@ -194,8 +212,16 @@ input[type='radio']:focus {
   width: auto;
   min-width: 0;
 }
+
+/* 佇 AI 產出結果（辨識、合成、翻譯）下跤ê小字提醒 */
 .gradio-container .sa-ai-tsu-i,
 .gradio-container .sa-ai-tsu-i p {
   font-size: var(--text-xs);
   color: var(--body-text-color-subdued);
+}
+
+/* Gradio 設定面板干焦留「顯示主題」佮「語言」，藏 PWA 佮 Screen Studio */
+.api-docs-wrap .banner-wrap:has(> .record-button),
+.api-docs-wrap .banner-wrap:has(+ .banner-wrap > .record-button) {
+  display: none !important;
 }

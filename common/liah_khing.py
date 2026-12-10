@@ -15,7 +15,7 @@
 會改ê所在（佇 common/utils.py 執行ê時陣才換做真正ê值）：
 - 版權年份 → {{ ni }}
 - 瀏覽人次ê數字 → {{ ga_pv }}
-- 「/」開頭ê網址保留原樣，由 utils.py 加 https://SAPOLITA_WEBSITE_HOST
+- 「/」開頭ê網址維持相對路徑
 """
 import argparse
 import re
