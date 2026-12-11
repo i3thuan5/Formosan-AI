@@ -1,8 +1,6 @@
-# formosan-asr-cd
+# 原住民族語言研究發展基金會族語 AI 系統
 
-原語會「族語AI翻譯計畫」語音系統。
-
-- 族語AI成果網站網址：https://ai-labs.ilrdf.org.tw/
+- 族語 AI 成果網站網址：https://ai-labs.ilrdf.org.tw/
 
 ## local開發
 
