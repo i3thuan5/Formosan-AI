@@ -28,7 +28,6 @@ jobs:
             toxenv: pymarkdown
           - name: flake8
             toxenv: flake8
-            python-version: '3.10'
           - name: Check Bash format
             toxenv: shellcheck
           - name: Check dependency lock consistency
