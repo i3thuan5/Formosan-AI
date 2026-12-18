@@ -1,0 +1,99 @@
+---
+name: CI
+
+"on":
+  push:
+    branches:
+      - main
+      - asr-docker-cd
+  pull_request:
+    branches:
+      - main
+      - asr-docker-cd
+
+permissions:
+  contents: read
+
+jobs:
+  tox:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Check YAML format
+            toxenv: yamllint
+          - name: pymarkdown
+            toxenv: pymarkdown
+          - name: flake8
+            toxenv: flake8
+            python-version: '3.10'
+          - name: Check Bash format
+            toxenv: shellcheck
+          - name: Check dependency lock consistency
+            toxenv: lockcheck
+          - name: Unit tests
+            toxenv: test
+            python-version: '3.10'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          # flake8 與單元測試要和服務 image（python:3.10-slim）同版本
+          python-version: ${{ matrix.python-version || '3.13' }}
+      - run: pip install tox
+      - run: tox -e ${{ matrix.toxenv }}
+
+  docker-build:
+    name: Docker Build
+    runs-on: ubuntu-26.04
+    env:
+      DOCKER_USER: ${{ secrets.DOCKER_USER }}
+    steps:
+      - uses: actions/checkout@v7
+      # 三個 GPU image 很大，先刪掉 runner 內建但用不到的 SDK，避免磁碟不夠。
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet
+          df -h /
+      # Dependabot 與 fork 的 PR 讀不到 repo 的 Actions secrets，這時不登入，直接 build。
+      - name: Log in to Docker Hub
+        if: env.DOCKER_USER != ''
+        env:
+          DOCKER_TOKEN_PULL: ${{ secrets.DOCKER_TOKEN_PULL }}
+        run: echo "${DOCKER_TOKEN_PULL}" | docker login -u "${DOCKER_USER}" --password-stdin
+      - run: docker buildx create --use --name formosan-ai
+      # 這裡的 token 沒有 push 權限，只讀 cache。
+      # 不加 --load：這裡只驗證 build 會過，不需要把 image 載入 Docker。
+      # 載入時每個 GPU image 都會各自解開一份 4 GB 的 torch 層，runner 的磁碟會不夠。
+      - name: Build
+        run: CACHE="read" docker buildx bake -f docker-bake.hcl
+
+  docker-push:
+    name: Build Docker Container
+    needs:
+      - tox
+      - docker-build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet
+          df -h /
+      - name: Log in to Docker Hub
+        env:
+          DOCKER_USER: ${{ secrets.DOCKER_USER }}
+          DOCKER_TOKEN_PUSH: ${{ secrets.DOCKER_TOKEN_PUSH }}
+        run: echo "${DOCKER_TOKEN_PUSH}" | docker login -u "${DOCKER_USER}" --password-stdin
+      - run: docker buildx create --use --name formosan-ai
+      # 寫 cache，下次 requirements 沒變就不用再從 PyPI 抓 torch。
+      # 直接從 buildx 推到 Docker Hub，不經過 --load 與 docker push：
+      # 共用的 torch 層在 registry 只上傳一次，也不會佔用 runner 的磁碟。
+      # 只列四個服務，共用的 base、gpu、files 只留在 cache，不會被推送。
+      - name: Build and push
+        run: |
+          GIT_SHA="${GITHUB_SHA:0:7}" CACHE=readwrite \
+            docker buildx bake -f docker-bake.hcl --push asr asr-kaldi tts mt
