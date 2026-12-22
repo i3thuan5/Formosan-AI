@@ -401,7 +401,7 @@ typing-inspection==0.4.2
     # via fastapi
 tzdata==2025.2
     # via pandas
-urllib3==2.6.0
+urllib3==2.8.0
     # via requests
 uvicorn==0.34.2
     # via
