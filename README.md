@@ -141,6 +141,10 @@ python:3.10-slim（digest pin，Dependabot 顧）
 formosan-ai-common      FROM scratch，共用檔案             ← 四個服務 COPY --from
 ```
 
+## 自動 push 到 Docker Hub
+
+CI 最後一步，會編譯四個服務的 images 並傳到 docker hub。可以在 https://hub.docker.com/r/ithuan/formosan-ai 確認 tag 以及最新的 commit hash。例如 `mt-d9f1397`、`tts-d9f1397`、`asr-d9f1397`、`asr-kaldi-d9f1397`。
+
 ## 上線後檢查
 
 部署到測試機或正式機之後，跑 [tests/production_tests/](tests/production_tests/) 確認四個服務都正常：
