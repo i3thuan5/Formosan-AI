@@ -29,6 +29,7 @@ updates:
       - /tts
       - /mt
       - /tests/production_tests
+      - /tests/tts_speakers
     schedule:
       interval: weekly
     groups:
